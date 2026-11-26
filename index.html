@@ -23,6 +23,12 @@ a{color:var(--navy)}
 .hi{font-family:"Noto Sans Devanagari",Figtree,sans-serif;font-weight:600}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
+.net{background:#071f15;color:#fff;font-size:14px}
+.net .wrap{display:flex;gap:4px;padding:2px max(5vw,16px);white-space:nowrap}
+.net a{color:#fff;opacity:.85;text-decoration:none;padding:8px 10px;border-radius:6px;flex:none}
+.net a:hover,.net a:focus-visible{opacity:1;background:rgba(255,255,255,.12)}
+.net a[aria-current]{opacity:1;font-weight:700;color:var(--or)}
+.sites{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
 header{position:sticky;top:0;z-index:5;background:var(--field);color:#fff;border-bottom:1px solid rgba(255,255,255,.15)}
 header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
@@ -127,6 +133,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<div class="net" aria-label="IrishIndia Times sites"><div class="wrap scroll">
+  <a href="https://www.irishindiatimes.com">IrishIndia Times home</a>
+  <a href="https://jobs.irishindiatimes.com">Jobs</a>
+  <a href="https://interview.irishindiatimes.com">Interview</a>
+  <a href="https://cricket.irishindiatimes.com">Cricket</a>
+  <a href="https://radio.irishindiatimes.com">Radio</a>
+  <a href="https://kundali.irishindiatimes.com">Kundali</a>
+  <a href="https://irish.irishindiatimes.com" aria-current="page">Learn Irish</a>
+</div></div>
 <header><div class="wrap">
   <a class="brand" href="#top" aria-label="IrishIndia Times home">
     <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#fff"/><path d="M0 9a9 9 0 0 1 9-9h4v38H9a9 9 0 0 1-9-9z" fill="#169b62"/><path d="M25 0h4a9 9 0 0 1 9 9v20a9 9 0 0 1-9 9h-4z" fill="#ff883e"/><circle cx="19" cy="19" r="5" fill="none" stroke="#1f2c8f" stroke-width="1.6"/><g stroke="#1f2c8f" stroke-width=".9"><path d="M19 14v10M14 19h10M15.5 15.5l7 7M22.5 15.5l-7 7"/></g></svg>
@@ -211,7 +226,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </main>
 
 <footer class="band"><div class="wrap">
-  <div><b style="font:20px 'Uncial Antiqua',serif">IrishIndia Times</b><br>Irish language trainer for learners from India.</div>
+  <div><b style="font:20px 'Uncial Antiqua',serif">IrishIndia Times</b><br>Irish language trainer for learners from India.
+    <div class="sites"><a href="https://www.irishindiatimes.com">Home</a><a href="https://jobs.irishindiatimes.com">Jobs</a><a href="https://interview.irishindiatimes.com">Interview</a><a href="https://cricket.irishindiatimes.com">Cricket</a><a href="https://radio.irishindiatimes.com">Radio</a><a href="https://kundali.irishindiatimes.com">Kundali</a></div></div>
   <div>Free native-speaker resources:<br><a href="https://www.teanglann.ie" target="_blank" rel="noopener">teanglann.ie</a> (dictionary and audio) · <a href="https://www.focloir.ie" target="_blank" rel="noopener">focloir.ie</a> (English–Irish) · <a href="https://abair.ie" target="_blank" rel="noopener">abair.ie</a> (Irish speech)</div>
 </div></footer>
 
