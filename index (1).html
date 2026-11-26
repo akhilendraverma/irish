@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IrishIndia Times Irish Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: warm, clear, encouraging
+   IDEA a 12-stop journey shared by two flags: Ireland's green and orange, India's chakra blue
+   PICTURE the 12-week route across a deep green band, each stop a lesson you can open and tick off
+   COLOUR white ground, deep Irish green field, orange for progress, chakra navy for links
+   TYPE Uncial Antiqua (Irish lettering) for the name and titles + Figtree for text, Noto Sans Devanagari for Hindi
+   LAYOUT title across the top of the green band, route beneath; lesson + practice side by side, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1411);--ink:light-dark(#101814,#eef3ef);--mute:light-dark(#4a5a51,#a8b8af);--line:light-dark(#dce5df,#27332d);--card:light-dark(#f3f8f5,#151f1a);--field:light-dark(#0b5d3b,#0a3d28);--g:#169b62;--or:#ff883e;--ordeep:light-dark(#b9510f,#ffa66b);--navy:light-dark(#1f2c8f,#9aa6ff);--ok:light-dark(#0f7a49,#5fd39a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--navy)}
+.hi{font-family:"Noto Sans Devanagari",Figtree,sans-serif;font-weight:600}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--field);color:#fff;border-bottom:1px solid rgba(255,255,255,.15)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;margin-right:auto}
+.brand b{font:22px/1 "Uncial Antiqua",serif}
+.brand small{display:block;font-size:13px;opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14)}
+.hero{background:var(--field);color:#fff}
+.hero h1{font:clamp(34px,5vw,52px)/1.05 "Uncial Antiqua",serif;margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:0;max-width:62ch;font-size:17px;opacity:.95}
+.top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:28px}
+.prog{min-width:240px}
+.prog .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;margin:8px 0 6px}
+.prog .bar i{display:block;height:100%;background:var(--or);width:0;transition:width .5s}
+.prog button{background:none;border:0;color:#fff;opacity:.8;text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:6px 0}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.month{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 14px 12px}
+.month h3{margin:0 0 14px;font-size:17px;font-weight:700}
+.month h3 span{font-weight:500;opacity:.8}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;top:22px;left:12%;right:12%;height:3px;background:rgba(255,255,255,.3)}
+.stop{position:relative;background:none;border:0;color:#fff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 2px 6px;border-radius:10px}
+.stop .dot{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--field);display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:0 0 0 4px var(--field);transition:transform .2s}
+.stop.done .dot{background:var(--or);color:#fff}
+.stop.cur .dot{outline:3px solid var(--or);outline-offset:3px}
+.stop:hover .dot{transform:scale(1.08)}
+.stop:focus-visible{outline:2px solid #fff}
+.stop .lab{font-size:13px;line-height:1.25;text-align:center}
+.stop .lab b{display:block;font-weight:700}
+.lesson{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.kick{color:var(--ordeep);font-weight:700;margin:0}
+h2{font:clamp(30px,4vw,44px)/1.05 "Uncial Antiqua",serif;margin:4px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 18px;font-size:17px}
+.class{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:20px}
+.class h4{margin:0 0 6px;font-size:16px}
+.class p{margin:0}
+.vocab{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px minmax(0,1.2fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ga{font-weight:700;font-size:18px;line-height:1.25}
+.pr{color:var(--mute);font-size:14px}
+.en{font-size:16px}
+.nat{font-size:14px;white-space:nowrap}
+.play{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--g);background:transparent;color:var(--g);display:grid;place-items:center;cursor:pointer}
+.play:hover,.play:focus-visible{background:var(--g);color:#fff}
+.voice{font-size:14px;color:var(--mute);border-radius:10px;padding:10px 12px;border:1px dashed var(--line);margin-bottom:14px}
+.voice.flash{border-color:var(--or);color:var(--ink);background:color-mix(in srgb,var(--or) 12%,transparent)}
+.panel{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--bg);border-radius:12px;padding:4px;border:1px solid var(--line)}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--field);color:#fff}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover,.btn:focus-visible{border-color:var(--g)}
+.btn.pri{background:var(--or);border-color:var(--or);color:#1a0f05}
+.card{min-height:230px;border-radius:16px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;cursor:pointer;margin-bottom:12px}
+.card .big{font-size:clamp(26px,3.4vw,34px);font-weight:800;line-height:1.15}
+.card .back{margin-top:12px}
+.card .back .pr{font-size:16px}
+.card .hint{font-size:14px;color:var(--mute);margin-top:14px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.count{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap}
+.qhead{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px}
+.prompt{font-size:22px;font-weight:800;margin:4px 0 4px;line-height:1.25}
+.ask{color:var(--mute);margin:0 0 12px}
+.opts{display:grid;gap:8px;margin-bottom:12px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Figtree,sans-serif;cursor:pointer}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--g)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;min-height:48px;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+input[type=text]:focus{outline:2px solid var(--g);outline-offset:1px}
+.fb{min-height:24px;margin:4px 0 12px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.result{text-align:center;padding:16px 4px}
+.result .score{font:clamp(44px,6vw,64px)/1 "Uncial Antiqua",serif;color:var(--ordeep);margin:6px 0}
+.sounds{background:var(--card);border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start}
+.bs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.bs span{padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.bs b{color:var(--g)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--bg);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td .hi{font-size:19px}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan section{border:1px solid var(--line);border-radius:16px;padding:18px}
+.plan h3{margin:0 0 4px;font-size:19px}
+.plan ol{margin:8px 0 0;padding-left:20px}
+.plan li{margin:3px 0}
+.day{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.day div{background:var(--card);border-radius:14px;padding:14px}
+.day b{display:block;font-size:22px;color:var(--ordeep);white-space:nowrap}
+footer{background:var(--field);color:#fff}
+footer a{color:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr)}.lesson,.split{grid-template-columns:minmax(0,1fr)}.panel{position:static}.plan{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:44px minmax(0,1fr);row-gap:2px}.row .en,.row .nat{grid-column:2}nav a{padding:10px 8px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stop .dot,.prog .bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top" aria-label="IrishIndia Times home">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="9" fill="#fff"/><path d="M0 9a9 9 0 0 1 9-9h4v38H9a9 9 0 0 1-9-9z" fill="#169b62"/><path d="M25 0h4a9 9 0 0 1 9 9v20a9 9 0 0 1-9 9h-4z" fill="#ff883e"/><circle cx="19" cy="19" r="5" fill="none" stroke="#1f2c8f" stroke-width="1.6"/><g stroke="#1f2c8f" stroke-width=".9"><path d="M19 14v10M14 19h10M15.5 15.5l7 7M22.5 15.5l-7 7"/></g></svg>
+    <span><b>IrishIndia Times</b><small>Irish Language Trainer</small></span>
+  </a>
+  <nav><a href="#course">Course</a><a href="#sounds">Sounds</a><a href="#plan">3-month plan</a></nav>
+</div></header>
+
+<div class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Learn Irish in 12 weeks</h1>
+      <p>From your first <i>Dia duit</i> to everyday conversation. Weekly classes, practice exercises and audio, with pronunciation tips matched to sounds you already know from Hindi.</p>
+    </div>
+    <div class="prog" aria-live="polite">
+      <strong id="progtxt">0 of 12 weeks complete</strong>
+      <div class="bar"><i id="progbar"></i></div>
+      <button id="reset" type="button">Reset progress</button>
+    </div>
+  </div>
+  <div class="route" id="route"></div>
+</div></div>
+
+<main>
+<div class="band" id="course"><div class="wrap lesson">
+  <div>
+    <p class="kick" id="lkick">Week 1 of 12 · Month 1: Basics</p>
+    <h2 id="lga">Beannachtaí</h2>
+    <p class="sub" id="len">Greetings</p>
+    <div class="class"><h4>This week's class</h4><p id="lnote"></p></div>
+    <ul class="vocab" id="vocab"></ul>
+    <p class="note">Pronunciation respellings are a guide only. Irish has three main dialects (Munster, Connacht, Ulster) and sounds vary between them. Stressed syllables are in capitals.</p>
+  </div>
+  <aside class="panel" aria-label="Practice">
+    <div class="voice" id="voice">Checking this browser for an Irish voice…</div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-cards" aria-selected="true" type="button">Flashcards</button>
+      <button role="tab" id="t-quiz" aria-selected="false" type="button">Quiz</button>
+    </div>
+    <div id="practice"></div>
+  </aside>
+</div></div>
+
+<div class="band sounds" id="sounds"><div class="wrap split">
+  <div>
+    <h2>Irish sounds for Indian learners</h2>
+    <p>Irish spelling looks hard, but many of its sounds already exist in Hindi and Urdu. The key rule is that every consonant is either <b>broad</b> or <b>slender</b>, depending on the vowel beside it.</p>
+    <div class="bs"><span><b>Broad</b>: next to a, o, u</span><span><b>Slender</b>: next to e, i</span></div>
+    <p>A slender <b>s</b> becomes "sh", and a slender <b>t</b> or <b>d</b> moves towards "ch" or "j". So <i>sí</i> (she) is "shee", and <i>Dia</i> is "JEE-uh".</p>
+    <p>A <b>h</b> after a consonant softens it. This is called <i>séimhiú</i> (lenition) and happens after words like <i>mo</i> (my): <i>máthair</i> becomes <i>mo mháthair</i>, "muh WAW-her".</p>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Irish spelling</th><th>Sound</th><th>Closest Hindi sound</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>á é í ó ú (the fada)</td><td>Long vowels</td><td><span class="hi">आ ए ई ओ ऊ</span></td><td><i>tá</i> "taw", <i>tú</i> "too"</td></tr>
+      <tr><td>t, d (broad)</td><td>Tongue on the teeth</td><td><span class="hi">त द</span></td><td><i>tá</i>, <i>dó</i></td></tr>
+      <tr><td>t, d (slender)</td><td>Close to "ch", "j"</td><td><span class="hi">च ज</span></td><td><i>te</i> "cheh", <i>Dia</i> "JEE-uh"</td></tr>
+      <tr><td>s (slender)</td><td>"sh"</td><td><span class="hi">श</span></td><td><i>sé</i> "shay", <i>sí</i> "shee"</td></tr>
+      <tr><td>ch (broad)</td><td>Throaty "kh"</td><td><span class="hi">ख़</span> (as in ख़ुश)</td><td><i>loch</i> "lukh"</td></tr>
+      <tr><td>gh, dh (broad)</td><td>Soft throaty "g"</td><td><span class="hi">ग़</span> (as in ग़लत)</td><td><i>an ghrian</i> "un GHREE-un"</td></tr>
+      <tr><td>r</td><td>Tapped, never silent</td><td><span class="hi">र</span></td><td><i>arán</i> "uh-RAWN"</td></tr>
+      <tr><td>bh, mh</td><td>"v" or "w"</td><td><span class="hi">व</span></td><td><i>bhí</i> "vee", <i>mhaith</i> "wah"</td></tr>
+      <tr><td>th, sh</td><td>"h"</td><td><span class="hi">ह</span></td><td><i>thú</i> "hoo"</td></tr>
+      <tr><td>c</td><td>Always a hard "k"</td><td><span class="hi">क</span></td><td><i>ceol</i> "kyole" (music)</td></tr>
+      <tr><td>fh</td><td>Silent</td><td>none</td><td><i>an fhuinneog</i> "un IN-yoge" (the window)</td></tr>
+    </tbody>
+  </table></div>
+</div></div>
+
+<div class="band" id="plan"><div class="wrap">
+  <h2>How the 3 months work</h2>
+  <p class="sub">One class a week, short practice every day. Score 6 out of 8 in a week's quiz to tick it off on the route.</p>
+  <div class="plan" id="planlist"></div>
+  <div class="day">
+    <div><b>5 min</b>Listen to the week's words and repeat each one aloud.</div>
+    <div><b>5 min</b>Go through the flashcards and say the answer before you flip.</div>
+    <div><b>5 min</b>Take the quiz. New questions are picked every time.</div>
+    <div><b>5 min</b>Use one phrase for real: greet a colleague or label things at home.</div>
+  </div>
+  <p class="note" style="margin-top:18px">Three months builds a strong base for simple conversations. Full fluency takes longer: keep going with conversation groups, Irish radio (RTÉ Raidió na Gaeltachta) and TG4.</p>
+</div></div>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font:20px 'Uncial Antiqua',serif">IrishIndia Times</b><br>Irish language trainer for learners from India.</div>
+  <div>Free native-speaker resources:<br><a href="https://www.teanglann.ie" target="_blank" rel="noopener">teanglann.ie</a> (dictionary and audio) · <a href="https://www.focloir.ie" target="_blank" rel="noopener">focloir.ie</a> (English–Irish) · <a href="https://abair.ie" target="_blank" rel="noopener">abair.ie</a> (Irish speech)</div>
+</div></footer>
+
+<script>
+{
+const M=[{n:'Month 1',t:'Basics'},{n:'Month 2',t:'Everyday life'},{n:'Month 3',t:'Conversation'}];
+const W=[
+{ga:'Beannachtaí',en:'Greetings',note:'Dia duit means "God to you". The reply is Dia is Muire duit. Irish has no single word for yes or no: you answer with the verb, so "Are you well?" is answered Tá (I am) or Níl (I am not). How are you? differs by dialect: Conas atá tú? (Munster), Cén chaoi a bhfuil tú? (Connacht), Cad é mar atá tú? (Ulster).',items:[['Dia duit','DEE-uh gwitch','Hello'],['Dia is Muire duit','DEE-uh iss MWIR-uh gwitch','Hello (reply)'],['Conas atá tú?','KUN-us uh-TAW too','How are you?'],['Tá mé go maith','taw may guh MAH','I am well'],['Go raibh maith agat','guh ruh MAH AG-ut','Thank you'],['Le do thoil','leh duh HULL','Please'],['Fáilte','FAWL-cheh','Welcome'],['Maidin mhaith','MAJ-in WAH','Good morning'],['Oíche mhaith','EE-heh WAH','Good night'],['Slán','slawn','Goodbye']]},
+{ga:'Mé féin',en:'About me',note:'Use Is (the copula) to say who or what you are: Is innealtóir mé, I am an engineer. Use Tá to say how or where you are: Tá mé i mo chónaí i mBaile Átha Cliath. Mise is the strong form of mé, used when introducing yourself.',items:[['Is mise Priya','iss MISH-eh PREE-ya','I am Priya'],['Cad is ainm duit?','kod iss AN-im ditch','What is your name?'],['Raj is ainm dom','RAJ iss AN-im dum','My name is Raj'],['Cad as duit?','kod oss ditch','Where are you from?'],['Is as an India mé','iss oss un IN-dee-uh may','I am from India'],['Tá mé i mo chónaí i mBaile Átha Cliath','taw may i muh HOE-nee i MAL-yeh AW-ha KLEE-uh','I live in Dublin'],['Is innealtóir mé','iss IN-yal-tore may','I am an engineer'],['Is múinteoir mé','iss MOON-chore may','I am a teacher'],['Tá áthas orm bualadh leat','taw AW-hus OR-um BOO-la lat','Pleased to meet you'],['Beagán Gaeilge','BYUG-awn GWAYL-geh','A little Irish']]},
+{ga:'Uimhreacha',en:'Numbers',note:'When you count (one, two, three) put a in front of the number: a haon, a dó, a trí. A h is added before vowels, as in a haon and a hocht. Counting things, such as two tickets, uses other forms that you will meet later.',items:[['a haon','uh HAYN','One'],['a dó','uh DOE','Two'],['a trí','uh TREE','Three'],['a ceathair','uh KA-her','Four'],['a cúig','uh KOO-ig','Five'],['a sé','uh SHAY','Six'],['a seacht','uh SHOKHT','Seven'],['a hocht','uh HOKHT','Eight'],['a naoi','uh NEE','Nine'],['a deich','uh JEH','Ten'],['fiche','FIH-heh','Twenty'],['céad','kayd','One hundred']]},
+{ga:'An Teaghlach',en:'Family',note:'Mo (my) softens the next word by adding h after the first consonant: máthair becomes mo mháthair, "muh WAW-her". Seo í is "this is" for a woman, seo é for a man. To say you have something, Irish says it is "at you": Tá deartháir agam, I have a brother.',items:[['máthair','MAW-her','Mother'],['athair','AH-her','Father'],['deartháir','DRAW-her','Brother'],['deirfiúr','DREH-foor','Sister'],['mac','mok','Son'],['iníon','IN-ee-un','Daughter'],['seanmháthair','SHAN-waw-her','Grandmother'],['seanathair','SHAN-ah-her','Grandfather'],['Seo í mo mháthair','shuh ee muh WAW-her','This is my mother'],['An bhfuil deartháir agat?','un will DRAW-her AG-ut','Do you have a brother?']]},
+{ga:'Bia agus Deoch',en:'Food and drink',note:'Feelings and needs are "on" you in Irish: Tá ocras orm means "hunger is on me". The same pattern gives Tá tart orm (I am thirsty) and Tá áthas orm (I am happy). Ba mhaith liom (I would like) is the polite way to order.',items:[['uisce','ISH-keh','Water'],['tae','tay','Tea'],['caife','KAF-eh','Coffee'],['bainne','BAN-yeh','Milk'],['arán','uh-RAWN','Bread'],['rís','reesh','Rice'],['glasraí','GLOS-ree','Vegetables'],['Tá ocras orm','taw UK-rus OR-um','I am hungry'],['Tá tart orm','taw TART OR-um','I am thirsty'],['Ba mhaith liom cupán tae','ba WAH lum KUP-awn tay','I would like a cup of tea'],['Is veigeatóir mé','iss VEG-ya-tore may','I am a vegetarian']]},
+{ga:'An Aimsir',en:'Weather',note:'Talking about the weather is the easiest way to start a chat in Ireland. Most weather phrases start with Tá sé (it is). Listen for the slender t in te (hot), which sounds close to "cheh".',items:[['Cén sórt aimsire atá ann?','kayn sort AM-shir-eh uh-TAW own','What is the weather like?'],['Tá sé fuar','taw shay FOO-ur','It is cold'],['Tá sé te','taw shay CHEH','It is hot'],['Tá sé fliuch','taw shay FLUKH','It is wet'],['Tá sé gaofar','taw shay GWAY-fur','It is windy'],['Tá sé scamallach','taw shay SKAM-ul-ukh','It is cloudy'],['Tá sé ag cur báistí','taw shay eg kur BAWSH-tee','It is raining'],['Tá an ghrian ag taitneamh','taw un GHREE-un eg TAT-niv','The sun is shining'],['Lá breá','law BRAW','A fine day']]},
+{ga:'Laethanta agus Am',en:'Days and time',note:'Dé comes from the Latin word for day. Like Hindi, some days are named after the moon and planets: Dé Luain (Monday, the moon) matches सोमवार, and Dé Máirt (Tuesday, Mars) matches मंगलवार.',items:[['Dé Luain','jay LOO-in','Monday'],['Dé Máirt','jay MAWRCH','Tuesday'],['Dé Céadaoin','jay KAY-deen','Wednesday'],['Déardaoin','JAYR-deen','Thursday'],['Dé hAoine','jay HEEN-yeh','Friday'],['Dé Sathairn','jay SA-hirn','Saturday'],['Dé Domhnaigh','jay DOW-nee','Sunday'],['inniu','in-YOO','Today'],['inné','in-YAY','Yesterday'],['amárach','uh-MAW-rukh','Tomorrow'],['Cén t-am é?','kayn TOM ay','What time is it?']]},
+{ga:'An Aimsir Láithreach',en:'Present tense',note:'Irish puts the verb first: verb, then subject, then object. Hindi does the opposite and puts the verb last. The ending -im or -ím means "I": ithim, I eat. Put Ní in front to say "not": Ní ithim feoil.',items:[['Ithim','IH-him','I eat'],['Ólaim','OH-lim','I drink'],['Téim','TAY-im','I go'],['Feicim','FEK-im','I see'],['Léim','LAY-im','I read'],['Scríobhaim','SHKREE-vim','I write'],['Labhraím','low-REEM','I speak'],['Oibrím','ib-REEM','I work'],['Ní ithim feoil','nee IH-him FYOH-il','I do not eat meat'],['An labhraíonn tú Gaeilge?','un low-REE-un too GWAYL-geh','Do you speak Irish?']]},
+{ga:'An Aimsir Chaite',en:'Past tense',note:'The past tense softens the verb with h: bris (break) becomes bhris (broke). Verbs starting with a vowel or f take d\': d\'ith mé, d\'ól mé. A few common verbs are irregular, such as chuaigh (went) and chonaic (saw). Learn these as whole words.',items:[["D'ith mé",'DIH may','I ate'],["D'ól mé",'DOLE may','I drank'],['Chuaigh mé','KHOO-ee may','I went'],['Chonaic mé','KHUN-ik may','I saw'],['Rinne mé','RIN-eh may','I did / I made'],['Bhí mé','VEE may','I was'],['Cheannaigh mé','HYAN-ee may','I bought'],["D'oibrigh mé",'DIB-ree may','I worked'],['Ní dheachaigh mé','nee YAKH-ee may','I did not go'],['Bhí lá maith agam','vee law MAH AG-um','I had a good day']]},
+{ga:'Ag Taisteal',en:'Travelling',note:'Cá bhfuil…? (Where is…?) is the most useful question when travelling. Ar chlé and ar dheis show lenition again: clé becomes chlé, deis becomes dheis. Many road signs in Ireland are in both languages, so they are free practice.',items:[['Cá bhfuil an stáisiún?','kaw will un STAW-shoon','Where is the station?'],['ar chlé','er KHLAY','On the left'],['ar dheis','er YESH','On the right'],['díreach ar aghaidh','JEER-ukh er EYE','Straight ahead'],['ticéad','TIK-ayd','Ticket'],['traein','train','Train'],['aerfort','AYR-furt','Airport'],['leithreas','LEH-hrus','Toilet'],['Cé mhéad atá air?','kay VAYD uh-TAW er','How much is it?'],['Tá mé caillte','taw may KAL-cheh','I am lost']]},
+{ga:'An Aimsir Fháistineach',en:'Future tense',note:'Most regular verbs add -faidh or -fidh in the future. The f sounds like h, so ólfaidh mé is "OLE-hee may". Beidh (will be) is the most common future verb: Beidh mé ag obair amárach, I will be working tomorrow.',items:[['Íosfaidh mé','EES-hee may','I will eat'],['Ólfaidh mé','OLE-hee may','I will drink'],['Rachaidh mé','RAKH-ee may','I will go'],['Feicfidh mé','FEK-ee may','I will see'],['Beidh mé','BEH may','I will be'],['Déanfaidh mé','JAYN-hee may','I will do / I will make'],['Ceannóidh mé','KYAN-oh-ee may','I will buy'],['Feicfidh mé thú amárach','FEK-ee may hoo uh-MAW-rukh','See you tomorrow'],['Beidh mé ag obair','beh may eg UB-ir','I will be working'],['Rachaidh mé go dtí an India','RAKH-ee may guh DEE un IN-dee-uh','I will go to India']]},
+{ga:'Comhrá',en:'Conversation',note:'These phrases keep a conversation going when you get stuck. Do not wait until your Irish is perfect: the saying below means "broken Irish is better than clever English", and native speakers will be glad you are trying.',items:[['Ní thuigim','nee HIG-im','I do not understand'],['Arís, le do thoil','uh-REESH, leh duh HULL','Again, please'],['Go mall, le do thoil','guh MOWL, leh duh HULL','Slowly, please'],["Cad é an Ghaeilge ar 'book'?","kod ay un GHAYL-geh er 'book'","What is the Irish for 'book'?"],['Sláinte','SLAWN-cheh','Cheers (health)'],['Comhghairdeas','koe-GAR-jus','Congratulations'],['Go n-éirí leat','guh NY-ree lat','Good luck'],['Lá breithe sona','law BREH-heh SUN-uh','Happy birthday'],['Nollaig shona','NUL-ig HUN-uh','Happy Christmas'],['Is fearr Gaeilge bhriste ná Béarla cliste','iss FAR GWAYL-geh VRISH-teh naw BAYR-luh KLISH-teh','Broken Irish is better than clever English']]}
+];
+const PLAY='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const $=s=>document.querySelector(s);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const single=g=>!/\s/.test(g.trim())?g.replace(/[?.!,']/g,''):null;
+let st={done:{},best:{}};
+try{const s=JSON.parse(localStorage.getItem('iit-progress')||'{}');if(s&&s.done)st={done:s.done,best:s.best||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem('iit-progress',JSON.stringify(st))}catch(e){}};
+let cur=1,mode='cards',fi=0,flip=false,quiz=null,voice=null;
+const syn=window.speechSynthesis;
+
+function voiceUI(){
+  const el=$('#voice');
+  if(voice){el.textContent='Audio ready. Irish voice on this device: '+voice.name+'.';}
+  else{el.innerHTML='This browser has no built-in Irish voice. For audio on the play buttons, open this site in Microsoft Edge, which usually includes Irish voices. Single words also have a <b>Native audio</b> link to recordings by native speakers on teanglann.ie.';}
+}
+function findVoice(){try{voice=syn.getVoices().find(v=>/^ga([-_]|$)/i.test(v.lang))||null}catch(e){voice=null}voiceUI()}
+if(syn){findVoice();try{syn.addEventListener('voiceschanged',findVoice)}catch(e){}}else voiceUI();
+function say(t){
+  if(!voice||!syn){const el=$('#voice');el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return}
+  try{syn.cancel();const u=new SpeechSynthesisUtterance(t.replace(/'book'/,'book'));u.voice=voice;u.lang=voice.lang;u.rate=.85;syn.speak(u)}catch(e){}
+}
+
+function renderRoute(){
+  $('#route').innerHTML=M.map((m,mi)=>`<div class="month"><h3>${m.n} <span>· ${m.t}</span></h3><div class="stops">${W.slice(mi*4,mi*4+4).map((w,j)=>{const n=mi*4+j+1;return `<button type="button" class="stop${st.done[n]?' done':''}${n===cur?' cur':''}" data-week="${n}" aria-label="Week ${n}: ${w.en}${st.done[n]?', complete':''}"><span class="dot">${st.done[n]?'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':n}</span><span class="lab"><b>${w.en}</b>Week ${n}</span></button>`}).join('')}</div></div>`).join('');
+  const d=Object.keys(st.done).length;
+  $('#progtxt').textContent=d+' of 12 weeks complete';
+  $('#progbar').style.width=(d/12*100)+'%';
+}
+function renderLesson(){
+  const w=W[cur-1],m=M[Math.floor((cur-1)/4)];
+  $('#lkick').textContent=`Week ${cur} of 12 · ${m.n}: ${m.t}`;
+  $('#lga').textContent=w.ga;$('#len').textContent=w.en;$('#lnote').textContent=w.note;
+  $('#vocab').innerHTML=w.items.map((it,i)=>{const s=single(it[0]);return `<li class="row"><button class="play" type="button" data-say="${i}" aria-label="Play ${it[0]}">${PLAY}</button><div><div class="ga">${it[0]}</div><div class="pr">${it[1]}</div></div><div class="en">${it[2]}</div>${s?`<a class="nat" href="https://www.teanglann.ie/en/fuaim/${encodeURIComponent(s.toLowerCase())}" target="_blank" rel="noopener">Native audio ↗</a>`:'<span></span>'}</li>`}).join('');
+}
+function renderCards(){
+  const it=W[cur-1].items,c=it[fi];
+  $('#practice').innerHTML=`<div class="card" id="fcard" role="button" tabindex="0" aria-label="Flip card"><div class="big">${c[0]}</div>${flip?`<div class="back"><div class="pr">${c[1]}</div><div class="en" style="font-size:20px;font-weight:600;margin-top:6px">${c[2]}</div></div>`:'<div class="hint">Say the meaning aloud, then tap to check</div>'}</div><div class="ctl"><button class="btn" type="button" id="fprev" aria-label="Previous card">Previous</button><button class="btn" type="button" id="fplay" aria-label="Play">${PLAY}</button><span class="count">${fi+1} / ${it.length}</span><button class="btn" type="button" id="fshuf">Shuffle</button><button class="btn pri" type="button" id="fnext">Next</button></div>`;
+}
+function buildQuiz(){
+  const it=W[cur-1].items,keys=[...it.keys()];
+  const pick=shuffle([...keys]).slice(0,8);
+  quiz={i:0,score:0,ans:null,q:pick.map((k,j)=>{
+    const s=single(it[k][0]);let t=j%2?'en2ga':'ga2en';const r=Math.random();
+    if(s&&r<.35)t='type';else if(voice&&r<.6)t='listen';
+    return {k,t,opts:t==='type'?null:shuffle([k,...shuffle(keys.filter(x=>x!==k)).slice(0,3)])}})};
+}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
+const clean=s=>s.toLowerCase().replace(/[?.!,]/g,'').replace(/\s+/g,' ').trim();
+function renderQuiz(){
+  const P=$('#practice'),it=W[cur-1].items;
+  if(!quiz){P.innerHTML=`<div class="result"><p class="prompt">Week ${cur} quiz</p><p class="ask">8 questions on this week's words. Score 6 or more to complete the week${st.best[cur]!=null?`. Your best so far: ${st.best[cur]} / 8`:''}.</p><button class="btn pri" type="button" id="qstart">Start quiz</button></div>`;return}
+  if(quiz.i>=quiz.q.length){const s=quiz.score,n=quiz.q.length,pass=s>=Math.ceil(n*.75);
+    P.innerHTML=`<div class="result"><p class="ask">Your score</p><div class="score">${s} / ${n}</div><p>${pass?(cur<12?`Maith thú! Well done. Week ${cur} is ticked off on your route.`:'Maith thú! You have finished the whole course.'):'Nearly there. Go through the flashcards again, then retry. You need 6 to complete the week.'}</p><div class="ctl" style="justify-content:center"><button class="btn" type="button" id="qstart">Try again</button>${pass&&cur<12?`<button class="btn pri" type="button" id="qnextweek">Start week ${cur+1}</button>`:''}</div></div>`;return}
+  const q=quiz.q[quiz.i],c=it[q.k],a=quiz.ans;
+  let body='';
+  if(q.t==='ga2en')body=`<p class="ask">What does this mean?</p><p class="prompt">${c[0]}</p>`;
+  if(q.t==='en2ga')body=`<p class="ask">How do you say this in Irish?</p><p class="prompt">${c[2]}</p>`;
+  if(q.t==='listen')body=`<p class="ask">Listen. Which one do you hear?</p><p><button class="btn" type="button" id="qlisten">${PLAY} Play again</button></p>`;
+  if(q.t==='type')body=`<p class="ask">Type this in Irish. It sounds like "${c[1]}".</p><p class="prompt">${c[2]}</p><input type="text" id="qtype" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"${a?' disabled value="'+(a.v||'').replace(/"/g,'&quot;').replace(/</g,'&lt;')+'"':''}>${a?'':'<button class="btn pri" type="button" id="qcheck">Check</button>'}`;
+  else body+=`<div class="opts">${q.opts.map(o=>{const lab=q.t==='ga2en'?it[o][2]:it[o][0];let cls='opt';if(a){if(o===q.k)cls+=' right';else if(o===a.v)cls+=' wrong'}return `<button type="button" class="${cls}" data-o="${o}"${a?' disabled':''}>${lab}</button>`}).join('')}</div>`;
+  P.innerHTML=`<div class="qhead"><span>Question ${quiz.i+1} of ${quiz.q.length}</span><span>Score ${quiz.score}</span></div>${body}<div class="fb ${a?(a.ok?'ok':'no'):''}" id="qfb" aria-live="polite"></div>${a?`<button class="btn pri" type="button" id="qnext">${quiz.i+1<quiz.q.length?'Next question':'See score'}</button>`:''}`;
+  if(a)$('#qfb').textContent=a.msg;
+  if(!a&&q.t==='type'){const inp=$('#qtype');inp.focus();inp.addEventListener('keydown',e=>{if(e.key==='Enter')checkType()})}
+}
+function answer(v){
+  const q=quiz.q[quiz.i],c=W[cur-1].items[q.k];
+  const ok=v===q.k;if(ok)quiz.score++;
+  quiz.ans={v,ok,msg:ok?'Correct! '+c[0]+' means "'+c[2]+'".':'Not quite. '+c[0]+' means "'+c[2]+'".'};
+  if(q.t!=='ga2en')say(c[0]);renderQuiz();
+}
+function checkType(){
+  const q=quiz.q[quiz.i],c=W[cur-1].items[q.k],v=$('#qtype').value;
+  if(!v.trim())return;
+  let ok=false,msg;
+  if(clean(v)===clean(c[0])){ok=true;msg='Correct! '+c[0]+'.'}
+  else if(norm(v)===norm(c[0])){ok=true;msg='Correct, but watch the fada: '+c[0]+'.'}
+  else msg='Not quite. The answer is '+c[0]+'.';
+  if(ok)quiz.score++;quiz.ans={v,ok,msg};say(c[0]);renderQuiz();
+}
+function finishCheck(){
+  const n=quiz.q.length;
+  st.best[cur]=Math.max(st.best[cur]||0,quiz.score);
+  if(quiz.score>=Math.ceil(n*.75))st.done[cur]=true;
+  save();renderRoute();
+}
+function renderPractice(){
+  $('#t-cards').setAttribute('aria-selected',mode==='cards');$('#t-quiz').setAttribute('aria-selected',mode==='quiz');
+  mode==='cards'?renderCards():renderQuiz();
+}
+function openWeek(n,scroll){
+  cur=n;fi=0;flip=false;quiz=null;
+  renderRoute();renderLesson();renderPractice();
+  if(scroll)$('#course').scrollIntoView();
+}
+function renderPlan(){
+  $('#planlist').innerHTML=M.map((m,mi)=>`<section><h3>${m.n}: ${m.t}</h3><ol start="${mi*4+1}">${W.slice(mi*4,mi*4+4).map((w,j)=>`<li><a href="#week-${mi*4+j+1}">${w.en}</a> <span class="note">${w.ga}</span></li>`).join('')}</ol></section>`).join('');
+}
+function fromHash(scroll){const m=/^#week-(\d{1,2})$/.exec(location.hash);const n=m?+m[1]:0;if(n>=1&&n<=12){openWeek(n,scroll);return true}return false}
+
+$('#route').addEventListener('click',e=>{const b=e.target.closest('[data-week]');if(!b)return;const n=+b.dataset.week;if(location.hash==='#week-'+n)openWeek(n,true);else location.hash='week-'+n});
+$('#vocab').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(W[cur-1].items[+b.dataset.say][0])});
+$('#t-cards').addEventListener('click',()=>{mode='cards';renderPractice()});
+$('#t-quiz').addEventListener('click',()=>{mode='quiz';renderPractice()});
+$('#practice').addEventListener('click',e=>{
+  const it=W[cur-1].items,t=e.target.closest('button,#fcard');if(!t)return;
+  const id=t.id;
+  if(id==='fcard'){flip=!flip;renderCards();$('#fcard').focus();return}
+  if(id==='fnext'){fi=(fi+1)%it.length;flip=false;renderCards();return}
+  if(id==='fprev'){fi=(fi-1+it.length)%it.length;flip=false;renderCards();return}
+  if(id==='fplay'){say(it[fi][0]);return}
+  if(id==='fshuf'){const k=shuffle([...it]);W[cur-1].items=k;fi=0;flip=false;renderLesson();renderCards();return}
+  if(id==='qstart'){buildQuiz();renderQuiz();const q=quiz.q[0];if(q.t==='listen')say(it[q.k][0]);return}
+  if(id==='qnextweek'){location.hash='week-'+(cur+1);return}
+  if(id==='qlisten'){say(it[quiz.q[quiz.i].k][0]);return}
+  if(id==='qcheck'){checkType();return}
+  if(id==='qnext'){quiz.i++;quiz.ans=null;if(quiz.i>=quiz.q.length)finishCheck();renderQuiz();const q=quiz.q[quiz.i];if(q&&q.t==='listen')say(it[q.k][0]);return}
+  if(t.dataset.o!=null&&!quiz.ans)answer(+t.dataset.o);
+});
+$('#practice').addEventListener('keydown',e=>{if(e.target.id==='fcard'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip=!flip;renderCards();$('#fcard').focus()}});
+document.addEventListener('keydown',e=>{if(mode!=='cards'||/input|textarea/i.test(e.target.tagName))return;const it=W[cur-1].items;if(e.key==='ArrowRight'){fi=(fi+1)%it.length;flip=false;renderCards()}if(e.key==='ArrowLeft'){fi=(fi-1+it.length)%it.length;flip=false;renderCards()}});
+let armed=false;
+$('#reset').addEventListener('click',()=>{const b=$('#reset');if(!armed){armed=true;b.textContent='Click again to reset all progress';setTimeout(()=>{armed=false;b.textContent='Reset progress'},4000);return}armed=false;st={done:{},best:{}};save();b.textContent='Progress reset';renderRoute();setTimeout(()=>{b.textContent='Reset progress'},2000)});
+window.addEventListener('hashchange',()=>fromHash(true));
+renderPlan();
+if(!fromHash(false))openWeek(1,false);
+}
+</script>
+</body>
+</html>
